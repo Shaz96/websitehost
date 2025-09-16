@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Liquide | RFP for On-Site Nitrogen Generation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #00629B;
+            border: 4px solid #F1F1F1;
+        }
+        .flow-arrow::after {
+            content: '→';
+            font-size: 2rem;
+            color: #0075B2;
+            margin: 0 1rem;
+        }
+    </style>
+</head>
+<body class="bg-[#F1F1F1]">
+    
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#003F63] mb-2">Request for Proposal: On-Site Nitrogen Solution</h1>
+            <p class="text-lg text-[#00629B]">RFP Number: AL-RFP-2025-09-001</p>
+        </header>
+
+        <main class="space-y-12">
+            
+            <section id="goals" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#003F63] text-center mb-2">Our Commitment & Project Goals</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">Air Liquide is committed to the highest standards of safety, reliability, and sustainability. This project aims to secure an on-site nitrogen supply that reflects these values by achieving four key objectives.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-blue-50 border-l-4 border-[#0075B2] p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#00629B]">🛡️</div>
+                        <h3 class="text-xl font-bold text-[#003F63]">Increase Safety</h3>
+                        <p class="text-gray-700">Minimize risks associated with cryogenic liquid handling and high-pressure cylinder storage.</p>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-[#0075B2] p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#00629B]">📈</div>
+                        <h3 class="text-xl font-bold text-[#003F63]">Enhance Reliability</h3>
+                        <p class="text-gray-700">Ensure an uninterrupted gas supply, eliminating logistical risks from bulk deliveries.</p>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-[#0075B2] p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#00629B]">💰</div>
+                        <h3 class="text-xl font-bold text-[#003F63]">Improve Cost-Effectiveness</h3>
+                        <p class="text-gray-700">Reduce total cost of ownership and achieve predictable operational expenses.</p>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-[#0075B2] p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#00629B]">🌍</div>
+                        <h3 class="text-xl font-bold text-[#003F63]">Reduce Carbon Footprint</h3>
+                        <p class="text-gray-700">Lower CO2 emissions by eliminating the need for road transportation of liquid nitrogen.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="specs" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#003F63] text-center mb-8">Core Technical Specifications</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="text-gray-600 mb-6">The proposed on-site generation system must consistently meet stringent performance criteria at the point of use. These specifications are critical to supporting our demanding operational processes and ensuring product quality and safety.</p>
+                        <div class="grid grid-cols-2 gap-6 text-center">
+                            <div class="bg-[#F1F1F1] p-4 rounded-lg">
+                                <p class="text-sm text-[#00629B] font-medium">PURITY</p>
+                                <p class="text-3xl font-bold text-[#003F63]">≥99.999%</p>
+                            </div>
+                            <div class="bg-[#F1F1F1] p-4 rounded-lg">
+                                <p class="text-sm text-[#00629B] font-medium">PRESSURE</p>
+                                <p class="text-3xl font-bold text-[#003F63]">7.0 barg</p>
+                            </div>
+                            <div class="bg-[#F1F1F1] p-4 rounded-lg">
+                                <p class="text-sm text-[#00629B] font-medium">DEW POINT</p>
+                                <p class="text-3xl font-bold text-[#003F63]">≤-60°C</p>
+                            </div>
+                            <div class="bg-[#F1F1F1] p-4 rounded-lg">
+                                <p class="text-sm text-[#00629B] font-medium">GUARANTEED UPTIME</p>
+                                <p class="text-3xl font-bold text-[#003F63]">≥99.5%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-[#003F63] text-center mb-4">Required Nitrogen Flow Rate (Nm³/hr)</h3>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="flowRateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <section id="timeline" class="lg:col-span-1 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-[#003F63] text-center mb-8">RFP Process Timeline</h2>
+                    <div class="relative border-l-2 border-gray-200 ml-4">
+                        <div class="space-y-8">
+                            <div class="relative pl-8 timeline-item">
+                                <h4 class="font-bold text-[#003F63]">RFP Issuance</h4>
+                                <p class="text-sm text-gray-500">The process begins.</p>
+                            </div>
+                            <div class="relative pl-8 timeline-item">
+                                <h4 class="font-bold text-[#003F63]">Vendor Questions Due</h4>
+                                <p class="text-sm text-gray-500">Deadline for inquiries.</p>
+                            </div>
+                            <div class="relative pl-8 timeline-item">
+                                <h4 class="font-bold text-[#003F63]">Proposal Submission</h4>
+                                <p class="text-sm text-gray-500 font-bold">Key deadline for all bidders.</p>
+                            </div>
+                            <div class="relative pl-8 timeline-item">
+                                <h4 class="font-bold text-[#003F63]">Vendor Presentations</h4>
+                                <p class="text-sm text-gray-500">Shortlisted vendors present.</p>
+                            </div>
+                            <div class="relative pl-8 timeline-item">
+                                <h4 class="font-bold text-[#003F63]">Final Selection & Award</h4>
+                                <p class="text-sm text-gray-500">Contract is awarded.</p>
+                            </div>
+                            <div class="relative pl-8 timeline-item">
+                                <h4 class="font-bold text-[#003F63]">Project Kick-off</h4>
+                                <p class="text-sm text-gray-500">Target start date.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="evaluation" class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-bold text-[#003F63] text-center mb-2">How We Evaluate Proposals</h2>
+                    <p class="text-center text-gray-600 max-w-2xl mx-auto mb-6">Proposals will be assessed against a balanced set of criteria to ensure the selected solution offers the best overall value. Technical performance, safety, and total cost of ownership are the most significant factors in our decision-making process.</p>
+                    <div class="chart-container">
+                        <canvas id="evaluationChart"></canvas>
+                    </div>
+                </section>
+            </div>
+            
+            <section id="scope" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#003F63] text-center mb-2">Solution Scope: A Turnkey Approach</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">We are seeking a complete, end-to-end solution. The selected vendor will be responsible for the design, supply, installation, and commissioning of all core components within the battery limits.</p>
+                <div class="flex flex-wrap items-center justify-center text-center">
+                    <div class="flex-shrink-0 p-4 bg-gray-100 rounded-lg">
+                        <p class="font-bold text-[#003F63]">Feed Air</p>
+                        <p class="text-sm">Compressor & Air Treatment</p>
+                    </div>
+                    <span class="flow-arrow hidden md:inline"></span>
+                    <div class="flex-shrink-0 p-4 bg-gray-100 rounded-lg">
+                        <p class="font-bold text-[#003F63]">Generation</p>
+                        <p class="text-sm">Nitrogen Generator (PSA/Membrane)</p>
+                    </div>
+                    <span class="flow-arrow hidden md:inline"></span>
+                    <div class="flex-shrink-0 p-4 bg-gray-100 rounded-lg">
+                        <p class="font-bold text-[#003F63]">Storage</p>
+                        <p class="text-sm">Buffer & Storage Vessels</p>
+                    </div>
+                    <span class="flow-arrow hidden md:inline"></span>
+                    <div class="flex-shrink-0 p-4 bg-gray-100 rounded-lg">
+                        <p class="font-bold text-[#003F63]">Control</p>
+                        <p class="text-sm">PLC/HMI & Remote Monitoring</p>
+                    </div>
+                    <span class="flow-arrow hidden md:inline"></span>
+                    <div class="flex-shrink-0 p-4 bg-blue-100 rounded-lg border-2 border-[#0075B2]">
+                        <p class="font-bold text-[#003F63]">High-Purity Nitrogen</p>
+                        <p class="text-sm">To Point of Use</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="commercial" class="bg-transparent">
+                 <h2 class="text-3xl font-bold text-[#003F63] text-center mb-8">Commercial Models Explained</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-8 border-t-8 border-[#00629B]">
+                        <h3 class="text-2xl font-bold text-[#003F63] mb-4">Model A: Equipment Purchase (CAPEX)</h3>
+                        <p class="text-gray-600 mb-6">This model involves the outright purchase of the complete turnkey system. Air Liquide owns the asset, providing greater control and long-term value.</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Lump-sum price for turnkey system</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Asset ownership by Air Liquide</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Separate service & maintenance contract</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Ideal for long-term strategic investment</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 border-t-8 border-[#0075B2]">
+                        <h3 class="text-2xl font-bold text-[#003F63] mb-4">Model B: Gas Supply Agreement (OPEX)</h3>
+                        <p class="text-gray-600 mb-6">This model provides nitrogen as a service. The vendor owns and operates the equipment, while Air Liquide pays a regular fee based on consumption.</p>
+                         <ul class="space-y-2 text-gray-700">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>No upfront capital expenditure</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Fixed monthly fee + variable usage charge</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>All maintenance included in the fee</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span>Predictable operational expenses</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-300">
+            <h3 class="text-xl font-bold text-[#003F63]">Contact Information</h3>
+            <p class="text-gray-600">All communications, inquiries, and submissions must be directed to the official Point of Contact.</p>
+            <p class="text-gray-500 mt-4">Air Liquide | [Specify Legal Entity]</p>
+        </footer>
+
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tooltipTitleCallback = {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    const evaluationCtx = document.getElementById('evaluationChart').getContext('2d');
+    new Chart(evaluationCtx, {
+        type: 'doughnut',
+        data: {
+            labels: [
+                'Technical Compliance & Performance', 
+                'Total Cost of Ownership / Commercial Offer', 
+                'Safety Record & SHE Compliance', 
+                'Vendor Experience & Project Plan', 
+                'Service & Maintenance Support'
+            ],
+            datasets: [{
+                label: 'Evaluation Weighting',
+                data: [35, 30, 20, 10, 5],
+                backgroundColor: [
+                    '#003F63',
+                    '#00629B',
+                    '#0075B2',
+                    '#7FADC2',
+                    '#CCCCCC'
+                ],
+                borderColor: '#FFFFFF',
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 20,
+                        padding: 20,
+                        color: '#333'
+                    }
+                },
+                tooltip: tooltipTitleCallback.plugins.tooltip
+            },
+            cutout: '60%'
+        }
+    });
+
+    const flowRateCtx = document.getElementById('flowRateChart').getContext('2d');
+    new Chart(flowRateCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Normal Flow', 'Peak Flow'],
+            datasets: [{
+                label: 'Flow Rate (Nm³/hr)',
+                data: [1000, 1200],
+                backgroundColor: ['#0075B2', '#003F63'],
+                borderRadius: 5,
+                barPercentage: 0.6
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: tooltipTitleCallback.plugins.tooltip
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                       color: '#333'
+                    }
+                },
+                y: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: '#333',
+                        font: {
+                            size: 14,
+                            weight: '500'
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>
